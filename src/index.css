@@ -3,9 +3,11 @@
 
 @layer base {
   #root {
-    @apply w-screen m-0 p-0 box-border;
+    @apply w-full m-0 p-0 box-border;
+
   }
 }
+
 .bbh-bogle-regular {
   font-family: "BBH Bogle", sans-serif;
   font-weight: 400;
@@ -24,7 +26,7 @@
   font-style: normal;
 }
 
-.montserrat > {
+.montserrat> {
   font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
@@ -44,4 +46,5 @@
   --font-main: "Ubuntu";
   --font-main-2: "Montserrat";
   --font-main-3: "Plus Jakarta Sans";
+
 }
