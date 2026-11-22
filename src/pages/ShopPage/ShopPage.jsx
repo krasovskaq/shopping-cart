@@ -4,34 +4,54 @@ export default function ShopPage() {
   const { cart, setCart, addToCart, removeFromCart } = useOutletContext();
 
   return (
-    <section className="py-25 px-25">
-      <div className="min-w-full grid grid-cols-4 gap-20 my-10">
+    <section className="py-25 px-80 select-none">
+      <div className="w-full grid grid-cols-[repeat(auto-fit,360px)]  gap-x-[clamp(0.5rem,2vw,1.5rem)] gap-y-[18px] ">
         {mockProducts.map((product) => {
           if (product.inStock) {
             return (
-              <div key={product.id} className=" w-[300px] h-[350px]">
-                <img src={product.title} className="bg-amber-100 h-50 w-full" />
-                <div>
-                  <span className="text-xs">{product.category}</span>
-                  <h4 className="text-xm">{product.title}</h4>
-                  <div className="font-bold">
-                    <span>{product.price}</span>
-                    <span>{product.oldPrice}</span>
+              <div
+                key={product.id}
+                className=" flex flex-col border-2 border-black w-[360px] h-[480px] hover:scale-102 transition:scale duration-200 hover:shadow-xl"
+              >
+                <img
+                  src={product.title}
+                  className=" block w-full h-70 object-cover"
+                />
+                <div className="flex flex-col flex-1 justify-between py-4 px-4  ">
+                  <span className="text-xs bg-neutral-200 text-neutral-900   font-bold p-1.5 self-start">
+                    {product.category}
+                  </span>
+                  <h4 className="text-xm font-bold">{product.title}</h4>
+                  <div className=" flex items-center justify-between ">
+                    <span className="text-xl font-bold ">{product.price}</span>
+                    <span className="line-through text-gray-400">
+                      {product.oldPrice}
+                    </span>
                   </div>
 
                   {cart[product.id] ? (
-                    <>
-                      {" "}
-                      <button onClick={() => addToCart(product)}>+</button>{" "}
-                      <span>{cart[product.id].quantity}</span>{" "}
-                      <button onClick={() => removeFromCart(product)}>
+                    <div className="flex justify-between items-center  h-[40px] text-xm font-bold text-xl ">
+                      <button
+                        className="flex cursor-pointer items-center justify-center h-full w-5 "
+                        onClick={() => removeFromCart(product)}
+                      >
                         -
-                      </button>{" "}
-                    </>
+                      </button>
+
+                      <span className="self-center">
+                        {cart[product.id].quantity}
+                      </span>
+                      <button
+                        className="flex items-center justify-center cursor-pointer  h-full  w-5"
+                        onClick={() => addToCart(product)}
+                      >
+                        +
+                      </button>
+                    </div>
                   ) : (
                     <button
                       onClick={() => addToCart(product)}
-                      className="cursor-pointer border-2 border-amber-200"
+                      className="cursor-pointer font-bold  py-2 bg-amber-300 text-xm "
                     >
                       Add to Cart
                     </button>
