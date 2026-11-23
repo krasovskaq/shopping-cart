@@ -1,5 +1,6 @@
 import { mockProducts } from "./products";
 import { useOutletContext } from "react-router";
+import { Search, ShoppingCart } from "lucide-react";
 export default function ShopPage() {
   const { cart, setCart, addToCart, removeFromCart } = useOutletContext();
 
@@ -18,11 +19,11 @@ export default function ShopPage() {
                   className=" block w-full h-70 object-cover"
                 />
                 <div className="flex flex-col flex-1 justify-between py-4 px-4  ">
-                  <span className="text-xs bg-neutral-200 text-neutral-900   font-bold p-1.5 self-start">
+                  <span className="text-xs bg-neutral-200 text-neutral-900 rounded-xs  font-bold p-1.5 self-start">
                     {product.category}
                   </span>
                   <h4 className="text-xm font-bold">{product.title}</h4>
-                  <div className=" flex items-center justify-between ">
+                  <div className=" flex flex-1 items-center justify-between">
                     <span className="text-xl font-bold ">{product.price}</span>
                     <span className="line-through text-gray-400">
                       {product.oldPrice}
@@ -32,7 +33,7 @@ export default function ShopPage() {
                   {cart[product.id] ? (
                     <div className="flex justify-between items-center  h-[40px] text-xm font-bold text-xl ">
                       <button
-                        className="flex cursor-pointer items-center justify-center h-full w-5 "
+                        className="flex cursor-pointer items-center justify-center h-full w-5 active:scale-85 transition-transform duration-100"
                         onClick={() => removeFromCart(product)}
                       >
                         -
@@ -42,7 +43,7 @@ export default function ShopPage() {
                         {cart[product.id].quantity}
                       </span>
                       <button
-                        className="flex items-center justify-center cursor-pointer  h-full  w-5"
+                        className="flex items-center justify-center cursor-pointer  h-full  w-5 active:scale-85 transition-transform duration-100"
                         onClick={() => addToCart(product)}
                       >
                         +
