@@ -45,6 +45,7 @@ function App() {
           quantity: 1,
           price: product.price,
           oldPrice: product.oldPrice,
+          image: product.image,
         },
       };
     });
@@ -52,12 +53,13 @@ function App() {
 
   const removeFromCart = (product) => {
     setCart((prev) => {
-      const existing = cart[product.id];
+      const existing = prev[product.id];
       if (!existing) return prev;
 
       if (existing.quantity === 1) {
         return removeItem(prev, product);
       }
+
       return {
         ...prev,
         [product.id]: { ...existing, quantity: existing.quantity - 1 },

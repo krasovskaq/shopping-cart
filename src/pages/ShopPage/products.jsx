@@ -20,12 +20,5 @@ export default function useProducts(url) {
     loadProducts();
   }, []);
 
-  //   setData(
-  //     products.forEach((item) => {
-  //       {
-  //         id: item.id;
-  //       }
-  //     }),
-  //   );
   return { isLoading, error, data };
 }
